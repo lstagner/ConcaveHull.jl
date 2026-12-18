@@ -78,7 +78,7 @@ function concave_hull(tree::KDTree, k::Int)
             ishull[i0] = false
         end
         kk = clamp(k, 3 , npoints-npick)
-        kind, kdist = knn(tree, p_cur, kk, true, i -> ishull[i])
+        kind, kdist = knn(FilteredTree(i -> !ishull[i], tree), p_cur, kk)
         angles = collect(get_angle(tree.data[i], p_cur, p_pre) for i in kind)
         w = sortperm(angles,rev=true)
         inter = true
